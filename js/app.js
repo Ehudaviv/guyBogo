@@ -106,8 +106,11 @@
   const waLink = document.getElementById('whatsapp-send-link');
 
   function updateWaLink() {
-    const text = encodeURIComponent(msgTextarea.value.trim());
-    waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    const params = new URLSearchParams({
+      phone: WHATSAPP_NUMBER,
+      text: msgTextarea.value.trim()
+    });
+    waLink.href = `https://api.whatsapp.com/send?${params.toString()}`;
   }
 
   function openMatchModal(prefill) {
